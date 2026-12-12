@@ -143,3 +143,6 @@ Conventional commits (`chore`, `test`, `feat`, `docs`); tests are committed befo
 
 ## Future improvements
 Seat maps and per-seat selection, payments and e-ticket PDFs/QR codes, email confirmations, refresh tokens, waiting lists for sold-out events, pagination UI, end-to-end tests (Playwright), CI pipeline.
+
+
+Completed
