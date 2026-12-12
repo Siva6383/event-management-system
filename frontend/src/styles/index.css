@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --line: rgba(239, 230, 214, 0.14); }
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-ink font-sans text-paper antialiased;
+  background-image: radial-gradient(900px 500px at 85% -10%, rgba(226, 71, 108, 0.16), transparent 60%),
+    radial-gradient(800px 600px at -10% 10%, rgba(110, 70, 190, 0.18), transparent 60%);
+  background-attachment: fixed;
+}
+::selection { background: #d8b26a; color: #0d0a13; }
+:focus-visible { outline: 2px solid #d8b26a; outline-offset: 3px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-gold { @apply bg-gold text-ink hover:bg-[#e6c47f] hover:shadow-[0_8px_30px_-8px_rgba(216,178,106,.6)]; }
+  .btn-rose { @apply bg-rose text-white hover:brightness-110; }
+  .btn-ghost { @apply border border-paper/25 text-paper hover:border-gold hover:text-gold; }
+  .input { @apply w-full rounded-xl border border-paper/15 bg-plum px-4 py-3 text-paper placeholder:text-paper/35 transition focus:border-gold focus:outline-none; }
+  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-paper/60; }
+  .field-error { @apply mt-1.5 min-h-[1.25rem] text-xs text-rose; }
+  .panel { @apply rounded-3xl border border-paper/10 bg-plum/80 p-6 backdrop-blur; }
+  .chip { @apply rounded-full border border-paper/20 px-4 py-1.5 text-sm text-paper/75 transition hover:border-gold hover:text-gold; }
+  .chip[aria-pressed="true"] { @apply border-gold bg-gold text-ink; }
+
+  /* Ticket stub: notches are cut with a mask so it works on any background. */
+  .stub {
+    --n: 12px; --cut: 68%;
+    @apply bg-paper text-ink;
+    -webkit-mask: radial-gradient(circle var(--n) at 0 var(--cut), #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--n) at 100% var(--cut), #0000 97%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle var(--n) at 0 var(--cut), #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--n) at 100% var(--cut), #0000 97%, #000) right / 51% 100% no-repeat;
+  }
+  .perforation { border-top: 2px dashed rgba(13, 10, 19, 0.28); }
+  .barcode { height: 34px; background: repeating-linear-gradient(90deg, #0d0a13 0 2px, transparent 2px 4px, #0d0a13 4px 5px, transparent 5px 8px, #0d0a13 8px 11px, transparent 11px 13px); }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
